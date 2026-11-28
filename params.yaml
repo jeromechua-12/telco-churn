@@ -1,0 +1,25 @@
+data:
+  raw: ./data/raw/telco.csv
+  processed: ./data/processed
+
+features:
+  target: Churn
+  numeric: [tenure, MonthlyCharges, TotalCharges]
+  binary: [gender, SeniorCitizen, Partner, Dependents, PhoneService, PaperlessBilling]
+  categorical: [
+    MultipleLines, InternetService, OnlineSecurity, OnlineBackup,
+    DeviceProtection, TechSupport, StreamingTV, StreamingMovies,
+    Contract, PaymentMethod
+  ]
+  drop: [customerID]
+
+# config
+random_state: 42
+test_size: 0.2
+
+# cv settings
+cv:
+  n_splits: 5
+
+# models
+models_path: ./models
