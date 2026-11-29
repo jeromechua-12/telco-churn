@@ -6,8 +6,13 @@ from sklearn.model_selection import train_test_split
 
 
 def clean(df: pd.DataFrame, target: str, drop_cols: list[str]) -> pd.DataFrame:
-    df["tenure"] = df["tenure"].replace("", "0")
-    df["tenure"] = pd.to_numeric(df["tenure"])
+    # blank total charges for new customer (tenure = 0)
+    blank = df["TotalCharges"].str.strip() == ""
+    if not (df.loc[blank, "tenure"] == 0).all():
+        raise ValueError("Blank TotalCharges for customers with tenure > 0")
+
+    df.loc[blank, "TotalCharges"] = "0"
+    df["TotalCharges"] = pd.to_numeric(df["TotalCharges"])
 
     target_mapping = {"No": 0, "Yes": 1}
     df["Churn"] = df[target].map(target_mapping)
