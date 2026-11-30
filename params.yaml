@@ -1,6 +1,12 @@
-data:
-  raw: ./data/raw/telco.csv
+path:
+  raw: ./data/telco.csv
   processed: ./data/processed
+  model: ./models/model.pkl
+  metrics: ./results/metrics.json
+
+prepare:
+  random_state: 42
+  test_size: 0.2
 
 features:
   target: Churn
@@ -12,23 +18,12 @@ features:
     Contract, PaymentMethod
   ]
   drop: [customerID]
-
-# standardised setup
-random_state: 42
-test_size: 0.2
-
-# cv settings
-cv:
-  n_splits: 5
-
-# models directory
-models_dir: ./models
+  dir: ./models
 
 # models and hyperparameters
 models:
-  name: logistic_regression # selected model
+  name: logistic_regression  # selected model
   logistic_regression:
     class_weight: balanced
     max_iter: 1000
     random_state: 42
-

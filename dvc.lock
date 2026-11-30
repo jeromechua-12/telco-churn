@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run src/data.py
+    deps:
+    - path: data/telco.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/data.py
+      hash: md5
+      md5: 90c6f90b320a2d0798c7da2ef4df4988
+      size: 1625
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 51084dd89c07ce17e5f479a4267626f1.dir
+      size: 119394
+      nfiles: 2

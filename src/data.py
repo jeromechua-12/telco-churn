@@ -25,7 +25,7 @@ def main():
     with open("params.yaml", "r") as f:
         yaml_data: dict = yaml.safe_load(f)
 
-    raw_path = yaml_data["data"]["raw"]
+    raw_path = yaml_data["path"]["raw"]
     df = pd.read_csv(raw_path);
 
     target_col: str = yaml_data["features"]["target"]
@@ -33,8 +33,8 @@ def main():
     df_cleaned = clean(df, target_col, drop_cols)
 
     # split into df X and y
-    random_state: int = yaml_data["random_state"]
-    test_size: float = yaml_data["test_size"]
+    random_state: int = yaml_data["prepare"]["random_state"]
+    test_size: float = yaml_data["prepare"]["test_size"]
 
     train, test = train_test_split(
         df_cleaned,
@@ -44,7 +44,8 @@ def main():
     )
 
     # save to parquet file
-    processed_dir = Path(yaml_data["data"]["processed"])
+    processed_dir = Path(yaml_data["path"]["processed"])
+    processed_dir.mkdir(parents=True, exist_ok=True)
     train.to_parquet(processed_dir / "train.parquet", index=False)
     test.to_parquet(processed_dir / "test.parquet", index=False)
 

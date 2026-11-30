@@ -1,0 +1,11 @@
+stages:
+  prepare:
+    cmd: uv run src/data.py
+    deps:
+    - data/telco.csv
+    - src/data.py
+    params:
+    - prepare.random_state
+    - prepare.test_size
+    outs:
+    - data/processed
