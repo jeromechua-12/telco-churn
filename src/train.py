@@ -1,5 +1,8 @@
+from datetime import datetime
 from pathlib import Path
 
+import joblib
+import mlflow
 import pandas as pd
 import yaml
 from sklearn.linear_model import LogisticRegression
@@ -37,7 +40,7 @@ def main():
     with open("params.yaml", "r") as f:
         yaml_data: dict = yaml.safe_load(f)
 
-    processed_dir = Path(yaml_data["data"]["processed"])
+    processed_dir = Path(yaml_data["path"]["processed"])
     df_train = pd.read_parquet(processed_dir / "train.parquet")
     df_test = pd.read_parquet(processed_dir / "test.parquet")
 
@@ -49,10 +52,37 @@ def main():
 
     model_cfg = yaml_data["models"]
 
+    # main training workflow
+    mlflow.set_tracking_uri("sqlite:///mlflow.db")
+    mlflow.set_experiment("telco-churn")
+
+    # define mlflow run name
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_name = f"{model_cfg["name"]}-{stamp}"
+
+    # build pipeline
     pipe = build_pipeline(model_cfg, features)
-    pipe = train(pipe, X_train, y_train)
-    metrics = evaluate(pipe, X_test, y_test)
-    print(metrics)
+
+    # start mlflow run
+    with mlflow.start_run(run_name=run_name):
+        mlflow.log_params(pipe["model"].get_params())
+
+        # train model
+        pipe = train(pipe, X_train, y_train)
+        mlflow.sklearn.log_model(
+            sk_model=pipe,
+            name="churn_model",
+            skops_trusted_types=["numpy.dtype"]
+        )
+
+        # evaluate on test set
+        metrics = evaluate(pipe, X_test, y_test)
+        mlflow.log_metrics(metrics)
+
+        # save model
+        model_path = Path(yaml_data["path"]["model"])
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump(pipe, model_path)
 
 
 if __name__ == "__main__":

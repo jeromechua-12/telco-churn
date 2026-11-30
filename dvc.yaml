@@ -9,3 +9,14 @@ stages:
     - prepare.test_size
     outs:
     - data/processed
+  train:
+    cmd: uv run src/train.py
+    deps:
+    - data/processed
+    - src/evaluate.py
+    - src/preprocess.py
+    - src/train.py
+    params:
+    - models
+    outs:
+    - models/model.pkl

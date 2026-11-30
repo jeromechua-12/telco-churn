@@ -9,7 +9,7 @@ stages:
       size: 977501
     - path: src/data.py
       hash: md5
-      md5: 90c6f90b320a2d0798c7da2ef4df4988
+      md5: 915c146b2ae8ca400edffc3ff11d1369
       size: 1625
     params:
       params.yaml:
@@ -21,3 +21,36 @@ stages:
       md5: 51084dd89c07ce17e5f479a4267626f1.dir
       size: 119394
       nfiles: 2
+  train:
+    cmd: uv run src/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 51084dd89c07ce17e5f479a4267626f1.dir
+      size: 119394
+      nfiles: 2
+    - path: src/evaluate.py
+      hash: md5
+      md5: 52bcab5e1cebf30d257ced3896ca4e4d
+      size: 595
+    - path: src/preprocess.py
+      hash: md5
+      md5: f4bae6c8b7af0b5c35797d881a06a1a9
+      size: 1321
+    - path: src/train.py
+      hash: md5
+      md5: 55b14aa6121958dfc6ef1902823e7ef7
+      size: 2603
+    params:
+      params.yaml:
+        models:
+          name: logistic_regression
+          logistic_regression:
+            class_weight: balanced
+            max_iter: 1000
+            random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 623bdbcf08a3284dbd9fcbf204c5a106
+      size: 9690

@@ -2,7 +2,6 @@ path:
   raw: ./data/telco.csv
   processed: ./data/processed
   model: ./models/model.pkl
-  metrics: ./results/metrics.json
 
 prepare:
   random_state: 42
