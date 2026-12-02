@@ -74,7 +74,9 @@ def main():
         mlflow.sklearn.log_model(
             sk_model=pipe,
             name="churn_model",
-            skops_trusted_types=["numpy.dtype", "sklearn.tree._tree.Tree"]
+            input_example=X_train[:2],
+            skops_trusted_types=["numpy.dtype", "sklearn.tree._tree.Tree"],
+            registered_model_name=model_cfg["name"]
         )
 
         # evaluate on test set
