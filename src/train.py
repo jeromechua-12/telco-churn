@@ -5,6 +5,7 @@ import joblib
 import mlflow
 import pandas as pd
 import yaml
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
@@ -13,12 +14,13 @@ from preprocess import build_preprocessor
 
 # map model str to estimator class
 ESTIMATORS = {
-    "logistic_regression": LogisticRegression
+    "logistic_regression": LogisticRegression,
+    "random_forest": RandomForestClassifier
 }
 
 def build_estimator(model_name: str, hyperparams: dict):
     if model_name not in ESTIMATORS:
-        return ValueError(f"Unknown model:'{model_name}'. Options: {list(ESTIMATORS)}")
+        return ValueError(f"Unknown model:{model_name}. Options: {list(ESTIMATORS)}")
 
     return ESTIMATORS[model_name](**hyperparams)
 
@@ -72,7 +74,7 @@ def main():
         mlflow.sklearn.log_model(
             sk_model=pipe,
             name="churn_model",
-            skops_trusted_types=["numpy.dtype"]
+            skops_trusted_types=["numpy.dtype", "sklearn.tree._tree.Tree"]
         )
 
         # evaluate on test set

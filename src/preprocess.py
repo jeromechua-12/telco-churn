@@ -5,12 +5,12 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-ESTIMATORS = {"logistic_regression"}
+ESTIMATORS = {"logistic_regression", "random_forest"}
 NEED_SCALING = {"logistic_regression"}
 
 def build_preprocessor(features: dict, model_name: str) -> ColumnTransformer:
     if model_name not in ESTIMATORS:
-        raise ValueError(f"Unknown model:'{model_name}'. Options: {list(ESTIMATORS)}")
+        raise ValueError(f"Unknown model:{model_name}. Options: {list(ESTIMATORS)}")
 
     # numerical cols
     numeric_steps: list[tuple[str, Any]] = [("impute", SimpleImputer(strategy="median"))]

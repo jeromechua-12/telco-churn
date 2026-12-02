@@ -35,22 +35,26 @@ stages:
       size: 595
     - path: src/preprocess.py
       hash: md5
-      md5: f4bae6c8b7af0b5c35797d881a06a1a9
-      size: 1321
+      md5: 8a81b4f0da50e2ac68707173fb0f3c79
+      size: 1336
     - path: src/train.py
       hash: md5
-      md5: 55b14aa6121958dfc6ef1902823e7ef7
-      size: 2603
+      md5: b320511e3562b8d4a27529dc0dc14320
+      size: 2725
     params:
       params.yaml:
         models:
-          name: logistic_regression
+          name: random_forest
           logistic_regression:
             class_weight: balanced
             max_iter: 1000
             random_state: 42
+          random_forest:
+            class_weight: balanced
+            n_estimators: 100
+            random_state: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 623bdbcf08a3284dbd9fcbf204c5a106
-      size: 9690
+      md5: d7015c80e0b2f2937f86886edd416684
+      size: 20075851
