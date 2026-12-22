@@ -4,7 +4,7 @@ path:
   model: ./models/model.pkl
 
 mlflow:
-  tracking_uri: sqlite:///mlflow.db
+  tracking_uri: http://127.0.0.1:5000
 
 prepare:
   random_state: 42
