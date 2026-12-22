@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { predictForm, type FieldErrors } from './api'
+import { predictForm, type FieldErrors, type Prediction } from './api'
 import CustomerForm from './CustomerForm'
 import { emptyValues } from './fields'
-import Results, { type Summary } from './Results'
+import Results from './Results'
 
 const modes = [
   { value: 'form', label: 'Fill in form' },
@@ -15,7 +15,7 @@ function App() {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
-  const [summary, setSummary] = useState<Summary | null>(null)
+  const [prediction, setPrediction] = useState<Prediction | null>(null)
 
   function changeValue(name: string, value: string) {
     setValues((prev) => ({ ...prev, [name]: value }))
@@ -33,7 +33,10 @@ function App() {
         setMessage('Please fix the fields marked in red.')
       } else {
         const churn = res.churn === 'Yes' ? 1 : 0
-        setSummary({ churn, no_churn: 1 - churn })
+        setPrediction({
+          summary: { churn, no_churn: 1 - churn },
+          results: [{ ...values, churn: res.churn }],
+        })
       }
     } catch {
       setMessage('Could not get a prediction. Please try again.')
@@ -44,7 +47,7 @@ function App() {
 
   function reset() {
     setValues(emptyValues)
-    setSummary(null)
+    setPrediction(null)
   }
 
   return (
@@ -53,8 +56,8 @@ function App() {
         <h1>Telco Customer Churn</h1>
       </header>
       <main className="container">
-        {summary ? (
-          <Results summary={summary} onReset={reset} />
+        {prediction ? (
+          <Results prediction={prediction} onReset={reset} />
         ) : (
           // a disabled fieldset disables every control inside it
           <fieldset className="inputs" disabled={loading}>

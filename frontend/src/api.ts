@@ -2,6 +2,14 @@ import type { FormValues } from './fields'
 
 export type FieldErrors = Record<string, string>
 
+// One customer's features plus "churn"; CSV rows also have "row" and "customerID"
+export type ResultRow = Record<string, string | number | null>
+
+export type Prediction = {
+  summary: { churn: number; no_churn: number }
+  results: ResultRow[]
+}
+
 type FormResponse = { churn: 'Yes' | 'No' } | { errors: FieldErrors }
 
 export async function predictForm(values: FormValues): Promise<FormResponse> {

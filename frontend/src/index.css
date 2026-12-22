@@ -159,3 +159,53 @@ body {
   font-size: 2rem;
   font-weight: 600;
 }
+
+.actions,
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions button:not(.primary),
+.pager button {
+  padding: 0.5rem 1.25rem;
+  background: #fff;
+  border: 1px solid #b6c0ca;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pager button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.table-scroll {
+  margin: 1.5rem 0 1rem;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #d8dee4;
+  text-align: left;
+}
+
+th {
+  background: #f4f6f8;
+}
+
+.churn {
+  color: #c62828;
+  font-weight: 600;
+}

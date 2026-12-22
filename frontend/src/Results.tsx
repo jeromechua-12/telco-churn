@@ -1,11 +1,16 @@
-export type Summary = { churn: number; no_churn: number }
+import { useState } from 'react'
+import type { Prediction } from './api'
+import DetailsTable from './DetailsTable'
 
 type ResultsProps = {
-  summary: Summary
+  prediction: Prediction
   onReset: () => void
 }
 
-function Results({ summary, onReset }: ResultsProps) {
+function Results({ prediction, onReset }: ResultsProps) {
+  const [showDetails, setShowDetails] = useState(false)
+  const { summary, results } = prediction
+
   return (
     <section>
       <h2>Results</h2>
@@ -19,9 +24,19 @@ function Results({ summary, onReset }: ResultsProps) {
           <dd>{summary.no_churn}</dd>
         </div>
       </dl>
-      <button type="button" className="primary" onClick={onReset}>
-        Predict again
-      </button>
+      <div className="actions">
+        <button type="button" className="primary" onClick={onReset}>
+          Predict again
+        </button>
+        <button
+          type="button"
+          aria-expanded={showDetails}
+          onClick={() => setShowDetails(!showDetails)}
+        >
+          {showDetails ? 'Hide details' : 'Show details'}
+        </button>
+      </div>
+      {showDetails && <DetailsTable rows={results} />}
     </section>
   )
 }
