@@ -13,6 +13,9 @@ stages:
       size: 1625
     params:
       params.yaml:
+        features.drop:
+        - customerID
+        features.target: Churn
         prepare.random_state: 42
         prepare.test_size: 0.2
     outs:
@@ -31,18 +34,45 @@ stages:
       nfiles: 2
     - path: src/evaluate.py
       hash: md5
-      md5: 52bcab5e1cebf30d257ced3896ca4e4d
-      size: 595
+      md5: 83794ae77ca41a4622254ae9d608e0cb
+      size: 596
     - path: src/preprocess.py
       hash: md5
       md5: 8a81b4f0da50e2ac68707173fb0f3c79
       size: 1336
     - path: src/train.py
       hash: md5
-      md5: 4d129811af7dff4495f74ca06923d26e
-      size: 2817
+      md5: e9c4a4c40aa1c7d4197150de60a92694
+      size: 2816
     params:
       params.yaml:
+        features:
+          target: Churn
+          numeric:
+          - tenure
+          - MonthlyCharges
+          - TotalCharges
+          binary:
+          - gender
+          - SeniorCitizen
+          - Partner
+          - Dependents
+          - PhoneService
+          - PaperlessBilling
+          categorical:
+          - MultipleLines
+          - InternetService
+          - OnlineSecurity
+          - OnlineBackup
+          - DeviceProtection
+          - TechSupport
+          - StreamingTV
+          - StreamingMovies
+          - Contract
+          - PaymentMethod
+          drop:
+          - customerID
+          dir: ./models
         models:
           name: logistic_regression
           logistic_regression:

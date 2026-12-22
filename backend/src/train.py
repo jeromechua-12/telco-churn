@@ -20,7 +20,7 @@ ESTIMATORS = {
 
 def build_estimator(model_name: str, hyperparams: dict):
     if model_name not in ESTIMATORS:
-        return ValueError(f"Unknown model:{model_name}. Options: {list(ESTIMATORS)}")
+        raise ValueError(f"Unknown model:{model_name}. Options: {list(ESTIMATORS)}")
 
     return ESTIMATORS[model_name](**hyperparams)
 

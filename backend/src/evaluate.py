@@ -17,6 +17,6 @@ def evaluate(pipeline: Pipeline, X: pd.DataFrame, y: pd.Series) -> dict:
         "recall": recall_score(y, pred),
         "precision": precision_score(y, pred),
         "f1": f1_score(y, pred),
-        "roc_auc_score": roc_auc_score(y, pred),
+        "roc_auc_score": roc_auc_score(y, proba),
     }
     return metrics
