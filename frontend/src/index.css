@@ -1,0 +1,32 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f8;
+  color: #1c2733;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.banner {
+  padding: 1rem;
+  background: #17456b;
+  color: #fff;
+  text-align: center;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.container {
+  max-width: 60rem;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+}
