@@ -15,13 +15,13 @@ def read_rows(content: bytes) -> dict[int, dict]:
         # skip rows with only empty cells, which spreadsheets often leave at the end
         rows = {reader.line_num: row for row in reader if any(row.values())}
     except (UnicodeDecodeError, csv.Error) as err:
-        raise ValueError("File is not a valid UTF-8 CSV") from err
+        raise ValueError("This file can't be read. Save it as a CSV (UTF-8) and try again") from err
 
     missing = [col for col in Customer.model_fields if col not in columns]
     if missing:
         raise ValueError(f"Missing columns: {', '.join(missing)}")
     if not rows:
-        raise ValueError("File has no data rows")
+        raise ValueError("This file has no customer rows")
     return rows
 
 
@@ -30,7 +30,7 @@ def validate_rows(rows: dict[int, dict]) -> tuple[list[Customer], list[dict]]:
     for line, row in rows.items():
         # DictReader collects cells beyond the header under the key None
         if None in row:
-            errors.append({"row": line, "errors": {"row": "More cells than columns"}})
+            errors.append({"row": line, "errors": {"row": "This row has more values than there are columns"}})
             continue
         try:
             customers.append(Customer.model_validate(row))

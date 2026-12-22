@@ -28,8 +28,7 @@ function FieldInput({ field, value, error, onChange }: FieldInputProps) {
       </label>
       {error && (
         <span id={errorId} className="error">
-          {/* a dropdown can only be invalid when nothing is selected */}
-          {options ? 'This field is required' : error}
+          {error}
         </span>
       )}
       {options ? (
