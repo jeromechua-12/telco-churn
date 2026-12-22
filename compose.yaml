@@ -72,6 +72,27 @@ services:
       timeout: 5s
       retries: 5
 
+  # no data volume: the data source and dashboard are loaded from files
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      # view-only without a login; only safe while the port is localhost only
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:3000/api/health]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
 volumes:
   mlflow-data:
   prometheus-data:
