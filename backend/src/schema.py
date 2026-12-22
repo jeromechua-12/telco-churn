@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
@@ -5,6 +6,14 @@ from pydantic import BaseModel, Field, ValidationInfo, field_validator
 YesNo = Literal["Yes", "No"]
 InternetAddOn = Literal["Yes", "No", "No internet service"]
 Charge = Annotated[float, Field(ge=0, allow_inf_nan=False)]
+
+
+def field_errors(errors: Sequence[Any]) -> dict[str, str]:
+    """Reduce Pydantic errors to one message per field name."""
+    return {
+        str(err["loc"][-1]): err["msg"].removeprefix("Value error, ")
+        for err in errors
+    }
 
 
 class Customer(BaseModel):
