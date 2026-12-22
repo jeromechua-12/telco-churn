@@ -57,5 +57,21 @@ services:
       timeout: 5s
       retries: 5
 
+  # no depends_on, so it keeps running and records when the backend is down
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports:
+      - 127.0.0.1:9090:9090
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    healthcheck:
+      # the image has wget but not curl
+      test: [CMD, wget, -q, --spider, http://localhost:9090/-/healthy]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   mlflow-data:
+  prometheus-data:
