@@ -183,6 +183,43 @@ body {
   cursor: default;
 }
 
+.attach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed #b6c0ca;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.attach-button {
+  position: relative;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid #b6c0ca;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* invisible but still focusable, unlike display: none */
+.attach-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attach-button:focus-within {
+  outline: 2px solid #17456b;
+}
+
+.row-errors ul {
+  padding-left: 1.25rem;
+}
+
 .table-scroll {
   margin: 1.5rem 0 1rem;
   overflow-x: auto;
