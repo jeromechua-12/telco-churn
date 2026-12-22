@@ -5,6 +5,7 @@ export type Field = {
   label: string
   options?: Option[] // a field without options is a number typed by the user
   hint?: string
+  optional?: boolean
 }
 
 const choices = (...values: string[]): Option[] =>
@@ -78,6 +79,7 @@ export const fieldGroups: { title: string; fields: Field[] }[] = [
         name: 'TotalCharges',
         label: 'Total charges',
         hint: 'Can be blank if tenure is 0',
+        optional: true,
       },
     ],
   },

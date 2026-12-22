@@ -31,6 +31,13 @@ body {
   border-radius: 8px;
 }
 
+.inputs {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .mode-switch {
   display: flex;
   gap: 1.5rem;
@@ -77,4 +84,78 @@ body {
   border-radius: 4px;
   color: inherit;
   font: inherit;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #c62828;
+}
+
+.error {
+  color: #c62828;
+  font-size: 0.875rem;
+}
+
+.required {
+  color: #c62828;
+}
+
+.required-note {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+}
+
+.primary {
+  padding: 0.5rem 1.25rem;
+  background: #17456b;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loader::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #d8dee4;
+  border-top-color: #17456b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.summary {
+  display: flex;
+  gap: 1rem;
+}
+
+.summary div {
+  flex: 1;
+  padding: 1rem;
+  border: 1px solid #d8dee4;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.summary dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
 }
