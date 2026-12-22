@@ -1,3 +1,5 @@
+import os
+
 import mlflow
 import numpy as np
 import pandas as pd
@@ -9,7 +11,9 @@ def load_model() -> Pipeline:
     with open("params.yaml", "r") as f:
         yaml_data: dict = yaml.safe_load(f)
 
-    mlflow.set_tracking_uri(yaml_data["mlflow"]["tracking_uri"])
+    # containers reach mlflow at a different address than the host
+    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", yaml_data["mlflow"]["tracking_uri"])
+    mlflow.set_tracking_uri(tracking_uri)
 
     # load model from registry
     model_name = yaml_data["models"]["name"]

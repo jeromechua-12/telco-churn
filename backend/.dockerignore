@@ -1,0 +1,7 @@
+# ignore everything except what the Dockerfile copies
+*
+!pyproject.toml
+!uv.lock
+!params.yaml
+!src
+**/__pycache__
