@@ -9,6 +9,8 @@ def load_model() -> Pipeline:
     with open("params.yaml", "r") as f:
         yaml_data: dict = yaml.safe_load(f)
 
+    mlflow.set_tracking_uri(yaml_data["mlflow"]["tracking_uri"])
+
     # load model from registry
     model_name = yaml_data["models"]["name"]
     model_version = "latest"

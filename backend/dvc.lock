@@ -42,8 +42,8 @@ stages:
       size: 1336
     - path: src/train.py
       hash: md5
-      md5: e9c4a4c40aa1c7d4197150de60a92694
-      size: 2816
+      md5: fc4c2d48257f39f3945377a2581f5ba6
+      size: 2830
     params:
       params.yaml:
         features:

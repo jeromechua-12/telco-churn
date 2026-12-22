@@ -3,6 +3,9 @@ path:
   processed: ./data/processed
   model: ./models/model.pkl
 
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+
 prepare:
   random_state: 42
   test_size: 0.2

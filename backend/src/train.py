@@ -55,7 +55,7 @@ def main():
     model_cfg = yaml_data["models"]
 
     # main training workflow
-    mlflow.set_tracking_uri("sqlite:///mlflow.db")
+    mlflow.set_tracking_uri(yaml_data["mlflow"]["tracking_uri"])
     mlflow.set_experiment("telco-churn")
 
     # define mlflow run name
