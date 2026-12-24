@@ -42,3 +42,28 @@ jobs:
         run: npm run lint
       - name: Type check and build
         run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Check compose.yaml
+        run: docker compose config --quiet
+      - name: Check prometheus.yml
+        run: >
+          docker compose run --rm --no-deps --entrypoint promtool
+          prometheus check config /etc/prometheus/prometheus.yml
+      - uses: docker/setup-buildx-action@v4.4.1
+      # each image needs its own cache scope, otherwise they overwrite each other
+      - name: Build backend image
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: backend
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+      - name: Build frontend image
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: frontend
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
